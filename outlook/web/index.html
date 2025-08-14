@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>ChatGPT – Outlook (Pro)</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <link rel="stylesheet" href="styles.css"/>
+  </head>
+  <body>
+    <h1>ChatGPT – Outlook <span class="badge">Pro</span></h1>
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label>Fournisseur</label>
+          <select id="provider">
+            <option value="openai">OpenAI</option>
+            <option value="azure">Azure OpenAI</option>
+          </select>
+        </div>
+        <div>
+          <label>API Base URL</label>
+          <input id="apiBase" placeholder="https://api.openai.com/v1"/>
+        </div>
+        <div>
+          <label>Modèle / Déploiement</label>
+          <input id="model" placeholder="gpt-4o-mini"/>
+        </div>
+        <div>
+          <label>Azure API version</label>
+          <input id="azureApiVersion" placeholder="2024-06-01"/>
+        </div>
+      </div>
+      <label>API Key</label>
+      <input id="apiKey" type="password" placeholder="sk-..."/>
+      <div class="flex">
+        <label class="switch"><input type="checkbox" id="streaming"/> Activer le streaming</label>
+        <span class="small">La clé est stockée localement. Aucune télémétrie.</span>
+      </div>
+      <div class="btns">
+        <button id="save">Enregistrer</button>
+        <button id="clear">Effacer</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="btns">
+        <button data-preset="FR_POLI">Réponse polie (FR)</button>
+        <button data-preset="FR_RESUME">Résumé mail (FR)</button>
+        <button data-preset="NL_BE">Traduire NL (Belgique)</button>
+        <button data-preset="EMAIL_SIG">Réponse + Signature</button>
+      </div>
+      <label>Prompt</label>
+      <textarea id="prompt" placeholder="Ex.: Rédige une réponse polie au mail sélectionné…"></textarea>
+      <label>Signature (HTML)</label>
+      <textarea id="signatureHtml" placeholder="Signature Fox Express en HTML"></textarea>
+      <div class="btns">
+        <button id="reply">Insérer dans le brouillon</button>
+      </div>
+      <div id="status" class="small"></div>
+      <pre id="error" class="error"></pre>
+    </div>
+
+    <script src="shared.js"></script>
+    <script>
+      (function(){
+        const status = document.getElementById('status');
+        const err = document.getElementById('error');
+
+        function load(){ loadCommonSettings(); }
+        function clearAll(){ ['gpt_provider','gpt_api_base','gpt_api_key','gpt_model','gpt_azure_apiversion','gpt_stream','gpt_signature_html'].forEach(prefs.del); load(); status.textContent='Configuration effacée.'; }
+
+        document.getElementById('save').addEventListener('click', () => { saveCommonSettings(); status.textContent='Enregistré.'; err.textContent=''; });
+        document.getElementById('clear').addEventListener('click', clearAll);
+        document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => fillPromptFromPreset(b.getAttribute('data-preset')) ));
+
+        async function insertIntoDraft(html){ await Office.onReady(); const item=Office.context.mailbox.item; if(!item) throw new Error('Objet Outlook introuvable.');
+          await new Promise((resolve,reject)=>{ item.body.setAsync(html, { coercionType: Office.CoercionType.Html }, r=>{ if(r.status===Office.AsyncResultStatus.Succeeded) resolve(); else reject(r.error); }); });
+        }
+
+        document.getElementById('reply').addEventListener('click', async () => {
+          err.textContent=''; status.textContent='Génération en cours…'; let acc='';
+          try{ const ask=document.getElementById('prompt').value.trim();
+               const text=await callModel(ask, { onToken:(tok,full)=>{ acc=full; status.textContent='…'+full.slice(-60); } });
+               const html=mergeWithSignature(text||acc); await insertIntoDraft(html);
+               status.textContent='Texte inséré dans le brouillon.'; }
+          catch(e){ err.textContent=e.message||String(e); status.textContent=''; }
+        });
+
+        load();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.1"
+           xsi:type="MailApp">
+  <Id>9f4f4b30-3b65-4cf2-9d44-bbb001234568</Id>
+  <Version>1.1.0.0</Version>
+  <ProviderName>Fox Express</ProviderName>
+  <DefaultLocale>fr-FR</DefaultLocale>
+  <DisplayName DefaultValue="ChatGPT – Outlook (Pro)"/>
+  <Description DefaultValue="Complément privé Outlook (FR/NL Belgique), streaming, presets, OpenAI/Azure, signature."/>
+
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="Mailbox"/>
+    </Sets>
+  </Requirements>
+
+  <IconUrl DefaultValue="https://epsi19.github.io/office-gpt-addon-pro/outlook/web/icon-32.png"/>
+  <Permissions>ReadWriteItem</Permissions>
+
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="ReadOrCompose"/>
+  </Rule>
+
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" Version="1.0">
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="Group.Compose" label="ChatGPT">
+                <Control xsi:type="Button" id="Btn.Compose.OpenPane">
+                  <Label resid="Button.Compose.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Compose.Label"/>
+                    <Description resid="Button.Compose.Desc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Taskpane.Url"/>
+                    <SupportsPinning>true</SupportsPinning>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://epsi19.github.io/office-gpt-addon-pro/outlook/web/index.html"/>
+      </bt:Urls>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://epsi19.github.io/office-gpt-addon-pro/outlook/web/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://epsi19.github.io/office-gpt-addon-pro/outlook/web/icon-32.png"/>
+      </bt:Images>
+      <bt:ShortStrings>
+        <bt:String id="Button.Compose.Label" DefaultValue="Ouvrir le panneau"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Button.Compose.Desc" DefaultValue="Ouvre le panneau ChatGPT pour composer ou répondre à vos emails."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

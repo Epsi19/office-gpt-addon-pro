@@ -1,0 +1,14 @@
+
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;margin:0;padding:16px;background:#fafafa;color:#111}
+h1{font-size:18px;margin:0 0 12px}
+label{display:block;margin:8px 0 4px}
+input,textarea,select,button{width:100%;box-sizing:border-box;padding:10px;margin:0 0 10px;border:1px solid #ddd;border-radius:10px}
+textarea{min-height:160px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.small{font-size:12px;color:#555}
+.card{border:1px solid #e8e8e8;border-radius:14px;padding:14px;margin:14px 0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #ddd;font-size:11px;margin-left:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flex{display:flex;gap:10px;align-items:center}
+.switch{width:auto}
+.error{color:#b00020;white-space:pre-wrap}
